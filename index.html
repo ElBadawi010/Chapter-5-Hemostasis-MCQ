@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam - Homeostasis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90" alt="icon"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Homeostasis</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Homeostasis (Foundation Year)";
+
+    const mcqQuestions = [
+        { 
+            question: "What is the primary definition of Homeostasis?", 
+            options: ["The process of aging", "Maintaining a stable internal environment despite external changes", "The process of rapid cell division", "A disease characterized by internal instability"], 
+            correct: 1, 
+            explanation: "الاتزان الداخلي (Homeostasis) هو العملية اللي بيحافظ بيها الجسم على بيئة داخلية مستقرة بالرغم من التغيرات في البيئة الخارجية.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which component in the homeostatic control system is responsible for detecting a change in a variable?", 
+            options: ["Effector", "Control centre", "Sensor receptor", "Regulator"], 
+            correct: 2, 
+            explanation: "الـ Sensor receptor هو اللي بيقوم بدور الكاشف (Detects) لأي تغير يحصل في المتغيرات (variable).",
+            difficulty: "easy"
+        },
+        { 
+            question: "What is the function of the 'Effector' in a homeostatic system?", 
+            options: ["Receiving the message", "Detecting the change", "Carrying out the response", "Monitoring the environment"], 
+            correct: 2, 
+            explanation: "الـ Effector هو الجزء المسؤول عن تنفيذ الاستجابة (Carries out the response) اللي بدأها مركز التحكم.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following is NOT an important variable that needs to be maintained by homeostasis?", 
+            options: ["Blood pressure", "Blood sugar", "External weather", "Body temperature"], 
+            correct: 2, 
+            explanation: "متغيرات الجسم الداخلية (زي الضغط والسكر والحرارة) لازم تفضل في نطاق معين، لكن الطقس الخارجي مش متغير داخلي بيتحكم فيه الجسم.",
+            difficulty: "easy"
+        },
+        { 
+            question: "What defines Hypothermia?", 
+            options: ["Core body temperature > 37.5°C", "Core body temperature < 35.0°C", "Normal body temperature", "Sudden fever due to infection"], 
+            correct: 1, 
+            explanation: "انخفاض الحرارة (Hypothermia) بيحصل لما حرارة الجسم الداخلية تنزل لأقل من 35.0 درجة مئوية.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following is a symptom often seen in the early stage of Hypothermia?", 
+            options: ["Sweating", "Shivering", "High fever", "Increased pulse rate"], 
+            correct: 1, 
+            explanation: "الرعشة (Shivering) هي واحدة من أهم وأول علامات انخفاض الحرارة (Hypothermia) في المرحلة الأولى.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What happens to blood vessels in the skin when the body needs to conserve heat?", 
+            options: ["Dilation", "Constriction", "No change", "Increased sweating"], 
+            correct: 1, 
+            explanation: "لما الجسم يحتاج يحافظ على الحرارة، بيعمل انقباض (Constriction) لأوعية الدم في الجلد عشان يقلل فقد الحرارة.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What is the primary treatment for Hypothermia?", 
+            options: ["Giving high doses of antibiotics", "Moving the person to a warm place immediately", "Applying ice packs", "Forcing the person to exercise"], 
+            correct: 1, 
+            explanation: "أول خطوة في علاج انخفاض الحرارة هي نقل الشخص لمكان دافئ فوراً (Move to warm place immediately).",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following is a sign of severe Hypothermia?", 
+            options: ["Shivering", "Loss of consciousness", "Slurred speech", "Feeling very hot"], 
+            correct: 1, 
+            explanation: "فقدان الوعي (Loss of consciousness) علامة خطيرة جداً بتظهر في مراحل الـ Hypothermia الشديدة.",
+            difficulty: "medium"
+        },
+        { 
+            question: "The body maintains homeostasis by monitoring variables and initiating responses. This entire process is essential because:", 
+            options: ["It prevents aging", "It maintains a stable internal environment despite external changes", "It ensures external environmental stability", "It stops all metabolic processes"], 
+            correct: 1, 
+            explanation: "الهدف الأساسي من الاتزان الداخلي هو الحفاظ على بيئة داخلية مستقرة (Stable internal environment) رغم التغيرات الخارجية.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What is the temperature range for a 'Normal' body temperature?", 
+            options: ["30.0-33.0°C", "36.5-37.5°C", "38.0-39.0°C", "< 35.0°C"], 
+            correct: 1, 
+            explanation: "درجة الحرارة الطبيعية للجسم بتتراوح بين 36.5 إلى 37.5 درجة مئوية.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Why does the body increase metabolism during cold stress?", 
+            options: ["To cause sweating", "To generate heat", "To lower body temperature", "To speed up digestion"], 
+            correct: 1, 
+            explanation: "زيادة معدل التمثيل الغذائي (Increasing metabolism) بيساعد الجسم يولد حرارة (Generate heat) عشان يواجه البرد.",
+            difficulty: "hard"
+        },
+        { 
+            question: "Which of the following is considered a medical emergency?", 
+            options: ["Normal body temperature", "Fever > 37.5°C", "Untreated Hypothermia", "Mild shivering"], 
+            correct: 2, 
+            explanation: "انخفاض الحرارة (Hypothermia) بيعتبر حالة طوارئ طبية (Medical emergency) لو لم يتم علاجه بشكل صحيح وسريع.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Why is 'slurred speech' a dangerous sign in cold exposure?", 
+            options: ["It means the person is just tired", "It is a sign that the brain is being affected by cold (Hypothermia)", "It indicates the person is eating", "It has nothing to do with cold"], 
+            correct: 1, 
+            explanation: "تلعثم الكلام (Slurred speech) علامة تحذيرية إن البرد بدأ يأثر على وظائف المخ والحالة بتزداد سوءاً.",
+            difficulty: "hard"
+        },
+        { 
+            question: "If external environment changes, what happens to the internal variables in a healthy person?", 
+            options: ["They change drastically", "They stay within certain ranges due to homeostasis", "They disappear", "They increase indefinitely"], 
+            correct: 1, 
+            explanation: "بالرغم من تغيرات البيئة الخارجية، المتغيرات الداخلية بتفضل ثابتة ضمن نطاق معين (within certain ranges) بفضل عملية الـ Homeostasis.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What is the coordinating center that directs the response in a homeostatic system?", 
+            options: ["Receptor", "Control centre", "Effector", "Sensor"], 
+            correct: 1, 
+            explanation: "مركز التحكم (Control centre) هو اللي بيستقبل الرسالة ويوجه الاستجابة المطلوبة (Directs a response).",
+            difficulty: "medium"
+        },
+        { 
+            question: "When core body temperature is above 37.5°C, what is a primary body response?", 
+            options: ["Constriction of blood vessels", "Dilation of blood vessels in skin", "Shivering", "Stopping all metabolic processes"], 
+            correct: 1, 
+            explanation: "لما الحرارة ترتفع، الجسم بيعمل توسيع للأوعية الدموية في الجلد (Dilation) وبيبدأ يعرق عشان يفقد حرارة.",
+            difficulty: "hard"
+        },
+        { 
+            question: "Which of the following is an example of an external environment change?", 
+            options: ["Blood pressure rise", "Cold weather exposure", "Fluid balance", "Blood sugar change"], 
+            correct: 1, 
+            explanation: "التعرض لجو بارد (Cold weather exposure) هو تغير في البيئة الخارجية (External environment)، وده اللي بيخلي الجسم يبدأ يشتغل عشان يحافظ على اتزانه.",
+            difficulty: "easy"
+        },
+        { 
+            question: "What happens during Hypothermia that makes breathing difficult?", 
+            options: ["Breathing becomes very fast", "Slow breathing (Shallow)", "Breathing stops completely immediately", "Increased oxygen demand"], 
+            correct: 1, 
+            explanation: "من أعراض انخفاض الحرارة إن التنفس بيصبح بطيئاً وسطحياً (Slow/Shallow breathing).",
+            difficulty: "medium"
+        },
+        { 
+            question: "Why should a person remove wet clothing when suffering from Hypothermia?", 
+            options: ["Because they look bad", "To prevent further heat loss", "To make the person walk faster", "To increase sweating"], 
+            correct: 1, 
+            explanation: "إزالة الملابس المبللة ضروري جداً لمنع فقدان المزيد من الحرارة (prevent further heat loss) لأن الميه بتسحب الحرارة من الجسم بسرعة.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What does a 'weak pulse' signify in a patient with cold exposure?", 
+            options: ["The patient is very healthy", "The body is working normally", "It is a sign of progressing Hypothermia", "It means the patient is overheated"], 
+            correct: 2, 
+            explanation: "النبض الضعيف (Weak pulse) علامة من علامات إن حالة الـ Hypothermia بتزداد سوءاً.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What is the result of 'Sweating' when the body is hot?", 
+            options: ["Heat is conserved", "Heat is released", "Metabolism increases", "Blood pressure rises"], 
+            correct: 1, 
+            explanation: "العرق (Sweating) عملية مهمة بيستخدمها الجسم عشان يبرد ويطلق الحرارة (Heat is released).",
+            difficulty: "easy"
+        },
+        { 
+            question: "Why do hairs on the body erect during cold stress?", 
+            options: ["To look bigger", "To trap air and help conserve heat", "To cause more shivering", "It is a reflex with no purpose"], 
+            correct: 1, 
+            explanation: "انتصاب شعر الجسم (Hairs erect) بيساعد في حبس الهواء (trap air) وده بيعمل طبقة عازلة بتساعد في الحفاظ على حرارة الجسم.",
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following is NOT listed as a source of water in the lecture?", 
+            options: ["Drinks", "Fruits", "Dry rocks", "Vegetables"], 
+            correct: 2, 
+            explanation: "المحاضرة ذكرت المشروبات (Drinks) والفواكه والخضروات كمصادر للمياه، لكن الصخور الجافة (Dry rocks) ليست مصدراً للماء.",
+            difficulty: "easy"
+        },
+        { 
+            question: "What is the percentage of water that makes up the human body?", 
+            options: ["30-40%", "60-70%", "80-90%", "10-20%"], 
+            correct: 1, 
+            explanation: "الماء بيمثل حوالي 60-70% من جسم الإنسان.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Which of the following is a function of water in the body?", 
+            options: ["Transports Nutrients and Oxygen", "Synthesizes proteins", "Stores fats", "Forms the skeleton"], 
+            correct: 0, 
+            explanation: "الماء وسيط أساسي لنقل المواد الغذائية والأكسجين (Transports Nutrients and Oxygen) لجميع أنحاء الجسم.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What happens if core body temperature is normal?", 
+            options: ["The body will shiver continuously", "The body will sweat continuously", "The body maintains homeostasis", "The body will suffer from Hypothermia"], 
+            correct: 2, 
+            explanation: "طالما درجة الحرارة في النطاق الطبيعي، الجسم بيحافظ على الاتزان الداخلي (Homeostasis) وبيؤدي وظائفه بشكل سليم.",
+            difficulty: "medium"
+        },
+        { 
+            question: "What is a characteristic of 'Fever' according to the data provided?", 
+            options: ["Temperature < 35°C", "Temperature 36.5-37.5°C", "Temperature > 37.5°C", "Temperature is always normal"], 
+            correct: 2, 
+            explanation: "الحمى (Fever) بتعرف بأنها حرارة الجسم التي تزيد عن 37.5 درجة مئوية.",
+            difficulty: "easy"
+        },
+        { 
+            question: "Why is Homeostasis important?", 
+            options: ["To allow us to grow indefinitely", "To maintain a stable internal environment to stay healthy", "To change our external environment", "To make us immune to all diseases"], 
+            correct: 1, 
+            explanation: "الاتزان الداخلي (Homeostasis) هو عملية أساسية للحفاظ على بيئة داخلية مستقرة عشان الجسم يفضل بصحة جيدة (Stay healthy).",
+            difficulty: "medium"
+        },
+        { 
+            question: "When blood pressure changes due to external factors, which system works to restore it to the normal range?", 
+            options: ["Homeostatic control system", "The digestive system only", "The skeletal system", "The reproductive system"], 
+            correct: 0, 
+            explanation: "أي متغير زي ضغط الدم، لو اتغير، الـ Homeostatic control system هو اللي بيشتغل عشان يرجعه للنطاق الطبيعي.",
+            difficulty: "medium"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ElBadawi010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
